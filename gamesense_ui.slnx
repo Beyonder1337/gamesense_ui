@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="gamesense_ui/gamesense_ui.vcxproj" Id="fde7fea2-34a8-49d6-9ba4-b47b24d85144" />
+</Solution>
