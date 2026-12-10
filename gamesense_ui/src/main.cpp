@@ -156,7 +156,7 @@ namespace
         }
         ImGui_ImplWin32_Init(window);
         ImGui_ImplDX11_Init(g_device, g_device_context);
-        constexpr float clear_color[] = {0.045f, 0.05f, 0.055f, 1.0f};
+        constexpr float clear_color[] = {0.45f, 0.55f, 0.60f, 1.00f};
         int             exit_code     = 0;
         bool            done          = false;
         while (!done)
