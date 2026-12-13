@@ -36,7 +36,7 @@
     <ClInclude Include="include\ui\config.h">
       <Filter>include\ui</Filter>
     </ClInclude>
-    <ClInclude Include="include\ui\menu.h">
+    <ClInclude Include="include\ui\ui.h">
       <Filter>include\ui</Filter>
     </ClInclude>
     <ClInclude Include="src\demo\demo.h">
@@ -83,7 +83,7 @@
     <ClCompile Include="src\ui\config.cpp">
       <Filter>src\ui</Filter>
     </ClCompile>
-    <ClCompile Include="src\ui\menu.cpp">
+    <ClCompile Include="src\ui\ui.cpp">
       <Filter>src\ui</Filter>
     </ClCompile>
     <ClCompile Include="src\ui\widgets.cpp">

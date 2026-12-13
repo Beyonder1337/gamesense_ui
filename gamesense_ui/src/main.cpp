@@ -15,13 +15,12 @@
 
 #include "demo/demo.h"
 #include "ui/config.h"
-#include "ui/menu.h"
+#include "ui/ui.h"
 
 extern IMGUI_IMPL_API LRESULT ImGui_ImplWin32_WndProcHandler(HWND window, UINT message, WPARAM wparam, LPARAM lparam);
 
 namespace
 {
-
     ID3D11Device*           g_device              = nullptr;
     ID3D11DeviceContext*    g_device_context      = nullptr;
     IDXGISwapChain*         g_swap_chain          = nullptr;
@@ -29,7 +28,8 @@ namespace
     bool                    g_swap_chain_occluded = false;
     UINT                    g_resize_width        = 0;
     UINT                    g_resize_height       = 0;
-    bool                    create_render_target()
+
+    bool create_render_target()
     {
         ID3D11Texture2D* back_buffer = nullptr;
         if (FAILED(g_swap_chain->GetBuffer(0, IID_PPV_ARGS(&back_buffer))))
@@ -97,11 +97,12 @@ namespace
         switch (message)
         {
             case WM_SIZE:
-                if (wparam != SIZE_MINIMIZED)
+                if (wparam == SIZE_MINIMIZED)
                 {
-                    g_resize_width  = LOWORD(lparam);
-                    g_resize_height = HIWORD(lparam);
+                    return 0;
                 }
+                g_resize_width  = (UINT)LOWORD(lparam);
+                g_resize_height = (UINT)HIWORD(lparam);
                 return 0;
             case WM_SYSCOMMAND:
                 if ((wparam & 0xfff0) == SC_KEYMENU)
@@ -126,39 +127,23 @@ namespace
             return 1;
         }
         module_path.resize(path_length);
-        const std::filesystem::path font_directory = std::filesystem::path(module_path).parent_path() / L"assets/font";
-
-        ui::init_configs();
         ::ShowWindow(window, SW_SHOWDEFAULT);
         ::UpdateWindow(window);
         IMGUI_CHECKVERSION();
         ImGui::CreateContext();
         ImGuiIO& io    = ImGui::GetIO();
         io.IniFilename = nullptr;
-        ImGui::StyleColorsDark();
-        const auto load_font = [&](const wchar_t* name)
-        {
-            const std::u8string path        = (font_directory / name).u8string();
-            ImFontConfig        font_config = {};
-            font_config.Flags               = ImFontFlags_NoLoadError;
-            return io.Fonts->AddFontFromFileTTF(reinterpret_cast<const char*>(path.c_str()), 0, &font_config);
-        };
-        std::array<ImFont*, static_cast<std::size_t>(ui::font_weight::count)> fonts = {};
-        fonts[static_cast<std::size_t>(ui::font_weight::regular)]                   = load_font(L"MapleMono-NF-CN-Regular.ttf");
-        fonts[static_cast<std::size_t>(ui::font_weight::bold)]                      = load_font(L"MapleMono-NF-CN-Bold.ttf");
-        fonts[static_cast<std::size_t>(ui::font_weight::light)]                     = load_font(L"MapleMono-NF-CN-Light.ttf");
-        ImFont* icon_font                                                           = load_font(L"iconfont.ttf");
-        if (!icon_font || std::ranges::find(fonts, nullptr) != fonts.end())
-        {
-            std::fputs("Could not load the menu fonts from assets/font.\n", stderr);
-            ImGui::DestroyContext();
-            return 1;
-        }
         ImGui_ImplWin32_Init(window);
         ImGui_ImplDX11_Init(g_device, g_device_context);
-        constexpr float clear_color[] = {0.45f, 0.55f, 0.60f, 1.00f};
-        int             exit_code     = 0;
-        bool            done          = false;
+        ui::init_configs();
+        std::array<ImFont*, static_cast<std::size_t>(ui::font_weight::count)> fonts = {};
+        fonts[static_cast<std::size_t>(ui::font_weight::regular)]                   = io.Fonts->AddFontFromFileTTF("assets/font/MapleMono-NF-CN-Regular.ttf");
+        fonts[static_cast<std::size_t>(ui::font_weight::bold)]                      = io.Fonts->AddFontFromFileTTF("assets/font/MapleMono-NF-CN-Bold.ttf");
+        fonts[static_cast<std::size_t>(ui::font_weight::light)]                     = io.Fonts->AddFontFromFileTTF("assets/font/MapleMono-NF-CN-Light.ttf");
+        ImFont*         icon_font                                                   = io.Fonts->AddFontFromFileTTF("assets/font/iconfont.ttf");
+        constexpr float clear_color[]                                               = {0.45f, 0.55f, 0.60f, 1.00f};
+        int             exit_code                                                   = 0;
+        bool            done                                                        = false;
         while (!done)
         {
             MSG message = {};
@@ -216,7 +201,6 @@ namespace
         ImGui::DestroyContext();
         return exit_code;
     }
-
 }
 
 int main()

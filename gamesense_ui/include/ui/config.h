@@ -8,7 +8,7 @@
 
 #include <imgui/imgui.h>
 
-#include "ui/menu.h"
+#include "ui/ui.h"
 
 namespace ui
 {

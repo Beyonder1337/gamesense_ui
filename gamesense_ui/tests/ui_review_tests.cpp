@@ -21,7 +21,7 @@
 
 #include "../src/demo/demo.h"
 #include "ui/config.h"
-#include "ui/menu.h"
+#include "ui/ui.h"
 
 namespace
 {

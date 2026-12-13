@@ -176,7 +176,7 @@ dxgi.lib;%(AdditionalDependencies)</AdditionalDependencies>
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClInclude Include="include\ui\config.h" />
-    <ClInclude Include="include\ui\menu.h" />
+    <ClInclude Include="include\ui\ui.h" />
     <ClInclude Include="src\demo\demo.h" />
     <ClInclude Include="src\ui\drawing.h" />
     <ClInclude Include="third_party\ImAnim\im_anim.h" />
@@ -194,7 +194,7 @@ dxgi.lib;%(AdditionalDependencies)</AdditionalDependencies>
     <ClCompile Include="src\demo\demo.cpp" />
     <ClCompile Include="src\main.cpp" />
     <ClCompile Include="src\ui\config.cpp" />
-    <ClCompile Include="src\ui\menu.cpp" />
+    <ClCompile Include="src\ui\ui.cpp" />
     <ClCompile Include="src\ui\widgets.cpp" />
     <ClCompile Include="third_party\ImAnim\im_anim.cpp" />
     <ClCompile Include="third_party\imgui\backends\imgui_impl_dx11.cpp" />

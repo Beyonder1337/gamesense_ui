@@ -17,7 +17,7 @@ $sources = @(
     'tests\ui_review_tests.cpp'
     'src\demo\demo.cpp'
     'src\ui\config.cpp'
-    'src\ui\menu.cpp'
+    'src\ui\ui.cpp'
     'src\ui\widgets.cpp'
     'third_party\imgui\imgui.cpp'
     'third_party\imgui\imgui_draw.cpp'
