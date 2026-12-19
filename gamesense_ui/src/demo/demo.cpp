@@ -22,7 +22,7 @@ namespace demo
         {
             ui::config_values        m_values              = {};
             ui::binding              m_menu_key            = {ImGuiKey_Insert};
-            ImVec4                   m_menu_color          = ui::menu_style{}.m_accent;
+            ImVec4                   m_menu_color          = {163.0f / 255, 212.0f / 255, 31.0f / 255, 1};
             int                      m_weapon_tab          = 0;
             int                      m_layout_revision     = 0;
             bool                     m_open                = true;
@@ -379,10 +379,6 @@ namespace demo
     {
         static demo_state state      = {};
         ImGuiKey&         toggle_key = state.m_menu_key.m_key;
-        if (toggle_key < ImGuiKey_Tab || toggle_key >= ImGuiKey_GamepadStart)
-        {
-            toggle_key = ImGuiKey_Insert;
-        }
         if (!ImGui::GetIO().WantTextInput && ImGui::IsKeyReleased(toggle_key, ImGuiKeyOwner_NoOwner))
         {
             state.m_open = !state.m_open;
@@ -390,21 +386,18 @@ namespace demo
 
         const float          menu_scale = 1 + 0.25f * std::clamp(state.m_values.m_numbers["DPI scale"], 0, 4);
         const ui::menu_style style      = {fonts, state.m_menu_color, menu_scale * dpi_scale, state.m_values.m_checks["Lock menu layout"], state.m_layout_revision, icon_font};
-        if (!ui::begin_menu("GameSense", state.m_open, style))
+        if (ui::begin_menu("GameSense", state.m_open, style))
         {
-            return;
+            constexpr ui::sidebar_item tabs[] = {
+                {"A", 0xe62e}, // 地球
+                {"B", 0xe60d}, // 可视
+                {"C", 0xe679}, // 瞄准
+                {"D", 0xe639}, // 用户
+                {"E", 0xe64b}, // 杂项
+                {"H", 0xe782}, // save-3-fill
+            };
+            ui::draw_pages(tabs, draw_page, &state);
+            ui::end_menu();
         }
-
-        constexpr ui::sidebar_item tabs[] = {
-            {"A", 0xe62e}, // 地球
-            {"B", 0xe60d}, // 可视
-            {"C", 0xe679}, // 瞄准
-            {"D", 0xe639}, // 用户
-            {"E", 0xe64b}, // 杂项
-            {"H", 0xe782}, // save-3-fill
-        };
-        ui::draw_pages(tabs, draw_page, &state);
-        ui::end_menu();
     }
-
 }

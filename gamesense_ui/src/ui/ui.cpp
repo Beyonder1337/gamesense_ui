@@ -2,9 +2,10 @@
 
 #include <array>
 #include <cstddef>
-#include <span>
 
 #include <ImAnim/im_anim.h>
+#include <imgui/imgui.h>
+#include <imgui/imgui_internal.h>
 
 #include "drawing.h"
 

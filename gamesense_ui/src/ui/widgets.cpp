@@ -2,12 +2,17 @@
 #include <array>
 #include <cmath>
 #include <cstddef>
+#include <cstdint>
 #include <cstdio>
 #include <limits>
 #include <string>
 #include <type_traits>
 
+#include <imgui/imgui.h>
+#include <imgui/imgui_internal.h>
+
 #include "drawing.h"
+#include "ui/ui.h"
 
 namespace ui
 {
