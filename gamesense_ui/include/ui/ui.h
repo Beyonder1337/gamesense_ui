@@ -10,11 +10,12 @@
 
 namespace ui
 {
-    enum class font_weight : std::size_t
+    enum class font_role : std::size_t
     {
         regular,
         bold,
         light,
+        icon,
         count
     };
 
@@ -34,12 +35,11 @@ namespace ui
 
     struct menu_style
     {
-        std::array<ImFont*, static_cast<std::size_t>(font_weight::count)> m_fonts           = {};
-        ImVec4                                                            m_accent          = {163.0f / 255, 212.0f / 255, 31.0f / 255, 1};
-        float                                                             m_scale           = 1;
-        bool                                                              m_lock_layout     = false;
-        int                                                               m_layout_revision = 0;
-        ImFont*                                                           m_icon_font       = nullptr;
+        std::array<ImFont*, static_cast<std::size_t>(font_role::count)> m_fonts           = {};
+        ImVec4                                                          m_accent          = {163.0f / 255, 212.0f / 255, 31.0f / 255, 1};
+        float                                                           m_scale           = 1;
+        bool                                                            m_lock_layout     = false;
+        int                                                             m_layout_revision = 0;
     };
 
     struct sidebar_item

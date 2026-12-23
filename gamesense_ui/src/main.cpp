@@ -136,14 +136,14 @@ namespace
         ImGui_ImplWin32_Init(window);
         ImGui_ImplDX11_Init(g_device, g_device_context);
         ui::init_configs();
-        std::array<ImFont*, static_cast<std::size_t>(ui::font_weight::count)> fonts = {};
-        fonts[static_cast<std::size_t>(ui::font_weight::regular)]                   = io.Fonts->AddFontFromFileTTF("assets/font/MapleMono-NF-CN-Regular.ttf");
-        fonts[static_cast<std::size_t>(ui::font_weight::bold)]                      = io.Fonts->AddFontFromFileTTF("assets/font/MapleMono-NF-CN-Bold.ttf");
-        fonts[static_cast<std::size_t>(ui::font_weight::light)]                     = io.Fonts->AddFontFromFileTTF("assets/font/MapleMono-NF-CN-Light.ttf");
-        ImFont*         icon_font                                                   = io.Fonts->AddFontFromFileTTF("assets/font/iconfont.ttf");
-        constexpr float clear_color[]                                               = {0.45f, 0.55f, 0.60f, 1.00f};
-        int             exit_code                                                   = 0;
-        bool            done                                                        = false;
+        std::array<ImFont*, static_cast<std::size_t>(ui::font_role::count)> fonts = {};
+        fonts[static_cast<std::size_t>(ui::font_role::regular)]                   = io.Fonts->AddFontFromFileTTF("assets/font/MapleMono-NF-CN-Regular.ttf");
+        fonts[static_cast<std::size_t>(ui::font_role::bold)]                      = io.Fonts->AddFontFromFileTTF("assets/font/MapleMono-NF-CN-Bold.ttf");
+        fonts[static_cast<std::size_t>(ui::font_role::light)]                     = io.Fonts->AddFontFromFileTTF("assets/font/MapleMono-NF-CN-Light.ttf");
+        fonts[static_cast<std::size_t>(ui::font_role::icon)]                      = io.Fonts->AddFontFromFileTTF("assets/font/iconfont.ttf");
+        constexpr float clear_color[]                                             = {0.45f, 0.55f, 0.60f, 1.00f};
+        int             exit_code                                                 = 0;
+        bool            done                                                      = false;
         while (!done)
         {
             MSG message = {};
@@ -183,7 +183,7 @@ namespace
             ImGui::NewFrame();
             iam_update_begin_frame();
             iam_clip_update(ImGui::GetIO().DeltaTime);
-            demo::draw(fonts, scale, icon_font);
+            demo::draw(fonts, scale);
             ImGui::Render();
             g_device_context->OMSetRenderTargets(1, &g_render_target, nullptr);
             g_device_context->ClearRenderTargetView(g_render_target, clear_color);

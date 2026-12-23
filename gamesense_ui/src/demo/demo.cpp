@@ -375,7 +375,7 @@ namespace demo
         }
     }
 
-    void draw(const std::array<ImFont*, static_cast<std::size_t>(ui::font_weight::count)>& fonts, float dpi_scale, ImFont* icon_font)
+    void draw(const std::array<ImFont*, static_cast<std::size_t>(ui::font_role::count)>& fonts, float dpi_scale)
     {
         static demo_state state      = {};
         ImGuiKey&         toggle_key = state.m_menu_key.m_key;
@@ -385,7 +385,7 @@ namespace demo
         }
 
         const float          menu_scale = 1 + 0.25f * std::clamp(state.m_values.m_numbers["DPI scale"], 0, 4);
-        const ui::menu_style style      = {fonts, state.m_menu_color, menu_scale * dpi_scale, state.m_values.m_checks["Lock menu layout"], state.m_layout_revision, icon_font};
+        const ui::menu_style style      = {fonts, state.m_menu_color, menu_scale * dpi_scale, state.m_values.m_checks["Lock menu layout"], state.m_layout_revision};
         if (ui::begin_menu("GameSense", state.m_open, style))
         {
             constexpr ui::sidebar_item tabs[] = {

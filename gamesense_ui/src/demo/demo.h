@@ -9,5 +9,5 @@
 
 namespace demo
 {
-    void draw(const std::array<ImFont*, static_cast<std::size_t>(ui::font_weight::count)>& fonts, float dpi_scale, ImFont* icon_font = nullptr);
+    void draw(const std::array<ImFont*, static_cast<std::size_t>(ui::font_role::count)>& fonts, float dpi_scale);
 }

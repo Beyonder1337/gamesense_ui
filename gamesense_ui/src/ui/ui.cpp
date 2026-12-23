@@ -49,7 +49,7 @@ namespace ui
 
         void draw_panel(ImVec2 position, ImVec2 size, const char* title, bool swapping)
         {
-            ImFont*      font       = text_font(font_weight::bold);
+            ImFont*      font       = menu_font(font_role::bold);
             const ImVec2 end        = position + size;
             const ImVec2 title_size = text_size(title, font);
             const float  border     = ImFloor(px(2) + 0.5f);
@@ -218,7 +218,7 @@ namespace ui
             fill_sidebar_edge(origin, {6, bottom - 1}, {80, bottom}, gray(0));
             fill_sidebar_edge(origin, {80, bottom - 1}, {81, bottom}, gray(40));
         }
-        if (ImFont* font = g_frame.m_style.m_icon_font)
+        if (ImFont* font = menu_font(font_role::icon))
         {
             const float  font_size = px(36);
             ImFontBaked* baked     = font->GetFontBaked(font_size);
@@ -485,7 +485,7 @@ namespace ui
         const ImVec2 size     = {px(width), g_frame.m_panel.m_size.y};
         bool         hovered  = false;
         const bool   pressed  = hit(glyph, position, size, ImGuiButtonFlags_PressedOnClick, &hovered);
-        ImFont*      font     = text_font(font_weight::bold);
+        ImFont*      font     = menu_font(font_role::bold);
         draw_text(position + (size - text_size(glyph, font, 32)) * 0.5f, glyph, gray(selected || pressed ? 210 : (hovered ? 140 : 90)), font, 32);
         return pressed;
     }

@@ -62,7 +62,7 @@ const char* ImGuiTestEngine_FindItemDebugLabel(ImGuiContext*, ImGuiID)
 namespace
 {
     using clock_type = std::chrono::steady_clock;
-    using font_array = std::array<ImFont*, static_cast<std::size_t>(ui::font_weight::count)>;
+    using font_array = std::array<ImFont*, static_cast<std::size_t>(ui::font_role::count)>;
 
     void require(bool condition, const char* message)
     {
@@ -78,12 +78,15 @@ namespace
         frames()
         {
             ImGui::CreateContext();
-            ImGuiIO& io                  = ImGui::GetIO();
-            io.IniFilename               = nullptr;
-            io.DisplaySize               = {1280, 800};
-            io.BackendFlags             |= ImGuiBackendFlags_RendererHasTextures;
-            GImGui->TestEngineHookItems  = true;
-            m_fonts.fill(io.Fonts->AddFontDefault());
+            ImGuiIO& io                                                = ImGui::GetIO();
+            io.IniFilename                                             = nullptr;
+            io.DisplaySize                                             = {1280, 800};
+            io.BackendFlags                                           |= ImGuiBackendFlags_RendererHasTextures;
+            GImGui->TestEngineHookItems                                = true;
+            ImFont* default_font                                       = io.Fonts->AddFontDefault();
+            m_fonts[static_cast<std::size_t>(ui::font_role::regular)]  = default_font;
+            m_fonts[static_cast<std::size_t>(ui::font_role::bold)]     = default_font;
+            m_fonts[static_cast<std::size_t>(ui::font_role::light)]    = default_font;
         }
 
         ~frames()
@@ -569,7 +572,7 @@ namespace
         frames  app;
         ImFont* light = ImGui::GetIO().Fonts->AddFontFromFileTTF("MapleMono-NF-CN-Light.ttf");
         require(light != nullptr, "could not load the production shortcut font");
-        app.m_fonts[static_cast<std::size_t>(ui::font_weight::light)] = light;
+        app.m_fonts[static_cast<std::size_t>(ui::font_role::light)]   = light;
         ui::menu_style   style                                        = {.m_fonts = app.m_fonts};
         ui::panel_layout layout                                       = {};
         bool             enabled                                      = false;

@@ -49,7 +49,7 @@ namespace ui
 
         void row_label(ImVec2 position, const char* text, bool highlighted = false)
         {
-            draw_text(position, text, caption(highlighted), text_font(font_weight::regular), 12, ImGui::FindRenderedTextEnd(text));
+            draw_text(position, text, caption(highlighted), menu_font(font_role::regular), 12, ImGui::FindRenderedTextEnd(text));
         }
 
         bool begin_popup(const char* id, ImVec2 position, ImVec2 size, int background = 35, ImGuiCond position_condition = ImGuiCond_Appearing,
@@ -85,14 +85,14 @@ namespace ui
             {
                 fill(position, {width, px(height)}, gray(25));
             }
-            ImFont* font = text_font(selected || (highlight_hover && hovered) ? font_weight::bold : font_weight::regular);
+            ImFont* font = menu_font(selected || (highlight_hover && hovered) ? font_role::bold : font_role::regular);
             draw_text(position + ImVec2(px(10), (px(height) - text_size(text, font).y) / 2), text, active ? accent() : gray(205), font, 12, ImGui::FindRenderedTextEnd(text));
             return pressed;
         }
 
         void combo_preview(ImVec2 position, const char* text)
         {
-            draw_text(position, text, gray(157), text_font(font_weight::regular));
+            draw_text(position, text, gray(157), menu_font(font_role::regular));
         }
 
         bool begin_combo(const char* text, int items, const auto& draw_preview)
@@ -243,7 +243,7 @@ namespace ui
             {
                 std::snprintf(value_text.data(), value_text.size(), format, value - display_offset);
             }
-            ImFont*      font          = text_font(font_weight::bold);
+            ImFont*      font          = menu_font(font_role::bold);
             const ImVec2 text_position = bar + ImVec2(filled - text_size(value_text.data(), font).x / 2, 0);
             draw_text(text_position + point(1, 1), value_text.data(), gray(12), font);
             draw_text(text_position, value_text.data(), gray(255, 200), font);
@@ -261,7 +261,7 @@ namespace ui
         const ImVec2 position       = row(12);
         const ImVec2 label_position = position + point(20, -3);
         const char*  end            = ImGui::FindRenderedTextEnd(text);
-        ImFont*      font           = text_font(font_weight::regular);
+        ImFont*      font           = menu_font(font_role::regular);
         const float  label_right    = label_position.x + text_size(text, font, 12, end).x;
         const float  binding_right  = inline_position(25, 0).x;
         const float  right          = ImMax(position.x + px(8), ImMin(label_right + px(4), binding_right - px(48)));
@@ -299,7 +299,7 @@ namespace ui
         outline(position, size, gray(12));
         outline(position + point(1, 1), size - point(2, 2), gray(50));
         const char*  end              = ImGui::FindRenderedTextEnd(text);
-        ImFont*      font             = text_font(font_weight::regular);
+        ImFont*      font             = menu_font(font_role::regular);
         const ImVec2 measured         = text_size(text, font, 12, end);
         const ImVec2 caption_position = position + ImVec2(ImMax(px(3), (size.x - measured.x) / 2), (size.y - measured.y) / 2);
         ImGui::PushClipRect(position, position + size - point(5, 0), true);
@@ -550,7 +550,7 @@ namespace ui
             }
         }
         const std::string text     = value.m_key == ImGuiKey_None ? "[-]" : std::string("[") + ImGui::GetKeyName(value.m_key) + "]";
-        ImFont*           font     = text_font(font_weight::light);
+        ImFont*           font     = menu_font(font_role::light);
         const ImVec2      measured = text_size(text.c_str(), font, 8);
         const ImVec2      position = inline_position(25, measured.x);
         const float       right    = position.x + ImMax(px(10), measured.x);
@@ -642,7 +642,7 @@ namespace ui
         ImGui::PushStyleVar(ImGuiStyleVar_FramePadding, point(5, 4));
         ImGui::PushStyleColor(ImGuiCol_FrameBg, IM_COL32(0, 0, 0, 0));
         ImGui::PushStyleColor(ImGuiCol_Text, IM_COL32(205, 205, 205, 255));
-        ImFont* font = text_font(font_weight::regular);
+        ImFont* font = menu_font(font_role::regular);
         ImGui::PushFont(font, px(12) / ImGui::GetStyle().FontScaleDpi);
         const bool changed = ImGui::InputText(id, buffer, capacity);
         if (!ImGui::IsItemActive())

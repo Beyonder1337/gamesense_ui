@@ -127,9 +127,9 @@ namespace ui
         triangle(center + ImVec2(0, tip), center + ImVec2(right, -tip), center + ImVec2(-right, -tip), color);
     }
 
-    inline ImFont* text_font(font_weight weight)
+    inline ImFont* menu_font(font_role role)
     {
-        return g_frame.m_style.m_fonts[static_cast<std::size_t>(weight)];
+        return g_frame.m_style.m_fonts[static_cast<std::size_t>(role)];
     }
 
     inline ImVec2 text_size(const char* text, ImFont* font, float size = 12, const char* end = nullptr)
