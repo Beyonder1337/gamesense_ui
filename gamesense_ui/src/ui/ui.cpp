@@ -232,7 +232,7 @@ namespace ui
         return pressed;
     }
 
-    void draw_pages(std::span<const sidebar_item> tabs, void (*draw_page)(int index, void* context), void* context)
+    void draw_pages(std::span<const sidebar_item> tabs, void (*draw_page)(int index))
     {
         if (tabs.empty())
         {
@@ -286,7 +286,7 @@ namespace ui
         {
             ImGui::PushID(index);
             g_frame.m_page_offset = offset;
-            draw_page(index, context);
+            draw_page(index);
             ImGui::PopID();
         };
         const ImVec2 clip_min = origin + point(81, 10);

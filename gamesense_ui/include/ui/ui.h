@@ -74,7 +74,7 @@ namespace ui
 
     bool  begin_menu(const char* id, bool open, const menu_style& style);
     void  end_menu();
-    void  draw_pages(std::span<const sidebar_item> tabs, void (*draw_page)(int index, void* context), void* context);
+    void  draw_pages(std::span<const sidebar_item> tabs, void (*draw_page)(int index));
     bool  begin_panel(const char* id, const char* title, panel_flags flags, const panel_layout& layout = {});
     void  end_panel();
     float panel_width();

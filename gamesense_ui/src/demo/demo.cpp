@@ -18,7 +18,7 @@ namespace demo
     {
         constexpr ui::panel_flags layout_controls = ui::panel_flags::swappable;
 
-        struct demo_state
+        struct menu_state
         {
             ui::config_values        m_values              = {};
             ui::binding              m_menu_key            = {ImGuiKey_Insert};
@@ -33,6 +33,8 @@ namespace demo
             double                   m_next_preset_refresh = 0;
             int                      m_last_preset_frame   = -1;
         };
+
+        menu_state demo_state = {};
 
         void rage_page(ui::config_values& values)
         {
@@ -227,7 +229,7 @@ namespace demo
             empty_panel("effects", "Effects", {6, 5, 3, 5});
         }
 
-        void misc_page(demo_state& state)
+        void misc_page(menu_state& state)
         {
             ui::config_values& values = state.m_values;
             if (ui::begin_panel("combo_demo", "Dropdown demo", ui::panel_flags::none, {0, 0, 3, 1}))
@@ -263,7 +265,7 @@ namespace demo
             }
         }
 
-        void presets_page(demo_state& state)
+        void presets_page(menu_state& state)
         {
             if (ui::begin_panel("presets", "Presets", layout_controls))
             {
@@ -348,28 +350,27 @@ namespace demo
             empty_panel("lua", "Lua", {6, 0, 3, 10});
         }
 
-        void draw_page(int index, void* context)
+        void draw_page(int index)
         {
-            demo_state& state = *static_cast<demo_state*>(context);
             switch (index)
             {
                 case 0:
-                    rage_page(state.m_values);
+                    rage_page(demo_state.m_values);
                     break;
                 case 1:
-                    angles_page(state.m_values);
+                    angles_page(demo_state.m_values);
                     break;
                 case 2:
-                    weapon_page(state.m_weapon_tab);
+                    weapon_page(demo_state.m_weapon_tab);
                     break;
                 case 3:
-                    visuals_page(state.m_values);
+                    visuals_page(demo_state.m_values);
                     break;
                 case 4:
-                    misc_page(state);
+                    misc_page(demo_state);
                     break;
                 case 5:
-                    presets_page(state);
+                    presets_page(demo_state);
                     break;
             }
         }
@@ -377,16 +378,15 @@ namespace demo
 
     void draw(const std::array<ImFont*, static_cast<std::size_t>(ui::font_role::count)>& fonts, float dpi_scale)
     {
-        static demo_state state      = {};
-        ImGuiKey&         toggle_key = state.m_menu_key.m_key;
+        const ImGuiKey toggle_key = demo_state.m_menu_key.m_key;
         if (!ImGui::GetIO().WantTextInput && ImGui::IsKeyReleased(toggle_key, ImGuiKeyOwner_NoOwner))
         {
-            state.m_open = !state.m_open;
+            demo_state.m_open = !demo_state.m_open;
         }
 
-        const float          menu_scale = 1 + 0.25f * std::clamp(state.m_values.m_numbers["DPI scale"], 0, 4);
-        const ui::menu_style style      = {fonts, state.m_menu_color, menu_scale * dpi_scale, state.m_values.m_checks["Lock menu layout"], state.m_layout_revision};
-        if (ui::begin_menu("GameSense", state.m_open, style))
+        const float          menu_scale = 1 + 0.25f * std::clamp(demo_state.m_values.m_numbers["DPI scale"], 0, 4);
+        const ui::menu_style style      = {fonts, demo_state.m_menu_color, menu_scale * dpi_scale, demo_state.m_values.m_checks["Lock menu layout"], demo_state.m_layout_revision};
+        if (ui::begin_menu("GameSense", demo_state.m_open, style))
         {
             constexpr ui::sidebar_item tabs[] = {
                 {"A", 0xe62e}, // 地球
@@ -396,7 +396,7 @@ namespace demo
                 {"E", 0xe64b}, // 杂项
                 {"H", 0xe782}, // save-3-fill
             };
-            ui::draw_pages(tabs, draw_page, &state);
+            ui::draw_pages(tabs, draw_page);
             ui::end_menu();
         }
     }
